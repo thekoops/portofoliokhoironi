@@ -1,232 +1,407 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8"
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Portfolio Ilham Khoironi</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<title>Ilham Khoironi | Junior Programer</title>
+<meta name="description" content="Portofolio Ilham Khoironi, mahasiswa Sistem Informasi dan web developer PHP Native &amp; MySQL. Proyek: sistem penjualan, inventori, dan website UMKM.">
+<meta name="theme-color" content="#F5F6F8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Poppins', sans-serif;
+:root {
+    --bg: #F5F6F8;
+    --surface: #FFFFFF;
+    --ink: #0F1B2D;
+    --muted: #55627A;
+    --line: #D9DDE5;
+    --accent: #2447F5;
+    --accent-ink: #FFFFFF;
+    --code-bg: #0F1B2D;
+    --head: 'Bricolage Grotesque', 'Segoe UI', sans-serif;
+    --body: 'DM Sans', 'Segoe UI', sans-serif;
+    --mono: 'JetBrains Mono', Consolas, monospace;
 }
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 
 body {
-    background: #0f172a;
-    color: white;
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.65;
+    background: var(--bg);
+    color: var(--ink);
 }
+
+a { color: inherit; }
+
+:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+h1, h2, h3 { font-family: var(--head); line-height: 1.1; letter-spacing: -0.02em; }
+
+.wrap { width: min(1120px, 100% - 48px); margin-inline: auto; }
 
 /* Navbar */
-nav {
-    display: flex;
-    justify-content: space-between;
-    padding: 20px 10%;
-    background: rgba(0,0,0,0.3);
-    position: fixed;
-    width: 100%;
+.nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(245, 246, 248, 0.88);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
 }
 
-nav h2 {
-    color: #38bdf8;
-}
-
-nav ul {
-    display: flex;
-    list-style: none;
-}
-
-nav ul li {
-    margin-left: 20px;
-}
-
-nav ul li a {
-    color: white;
-    text-decoration: none;
-    transition: 0.3s;
-}
-
-nav ul li a:hover {
-    color: #38bdf8;
-}
-
-/* Hero Section */
-.hero {
-    height: 100vh;
+.nav .wrap {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 10%;
-    background: linear-gradient(135deg, #0f172a, #1e293b);
+    padding-block: 14px;
 }
 
-.hero-text {
-    max-width: 50%;
-}
+.brand { font-family: var(--head); font-weight: 800; font-size: 20px; text-decoration: none; }
 
-.hero-text h1 {
-    font-size: 50px;
-}
+.nav ul { display: flex; gap: 28px; list-style: none; }
 
-.hero-text span {
-    color: #38bdf8;
-}
-
-.hero-text p {
-    margin: 20px 0;
-    opacity: 0.8;
-}
-
-.btn {
-    padding: 12px 25px;
-    background: #38bdf8;
-    color: black;
-    border: none;
-    border-radius: 30px;
-    cursor: pointer;
+.nav ul a {
     text-decoration: none;
-    font-weight: 600;
+    font-weight: 500;
+    color: var(--muted);
+    transition: color .2s;
 }
 
-.hero img {
-    width: 400px;
-    border-radius: 20px;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+.nav ul a:hover { color: var(--accent); }
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 13px 26px;
+    border-radius: 8px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 2px solid var(--ink);
+    transition: background .2s, color .2s, border-color .2s;
 }
 
-/* About */
-section {
-    padding: 80px 10%;
-}
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn-primary:hover { background: #1633C4; border-color: #1633C4; }
+.btn-ghost { background: transparent; color: var(--ink); }
+.btn-ghost:hover { background: var(--ink); color: var(--bg); }
 
-.about {
-    text-align: center;
-}
+/* Hero */
+.hero { padding-block: 88px 96px; }
 
-.about img {
-    width: 200px;
-    border-radius: 50%;
-    margin: 20px 0;
-}
-
-/* Projects */
-.projects {
+.hero .wrap {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 30px;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 56px;
+    align-items: center;
 }
 
-.card {
-    background: #1e293b;
-    border-radius: 20px;
+.hero h1 { font-size: clamp(38px, 5.4vw, 66px); font-weight: 800; }
+
+.hero p { margin: 24px 0 32px; max-width: 52ch; color: var(--muted); font-size: 19px; }
+
+.hero .actions { display: flex; flex-wrap: wrap; gap: 14px; }
+
+/* Code window: elemen utama yang menjadi ciri halaman */
+.code-window {
+    background: var(--code-bg);
+    border-radius: 14px;
     overflow: hidden;
-    transition: 0.3s;
+    box-shadow: 14px 14px 0 var(--accent);
 }
 
-.card:hover {
-    transform: translateY(-10px);
+.code-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    border-bottom: 1px solid #25344D;
+    color: #8DA0BF;
+    font: 400 13px var(--mono);
 }
 
-.card img {
+.code-bar i { width: 11px; height: 11px; border-radius: 50%; background: #3A4A66; }
+
+.code {
+    padding: 22px 22px 26px;
+    font: 400 14.5px/1.85 var(--mono);
+    color: #D6E0F2;
+    overflow-x: auto;
+    white-space: pre;
+}
+
+.code .ln { display: block; animation: show .4s both; animation-delay: calc(var(--i) * 140ms + 300ms); }
+.code .k { color: #7AA2FF; }
+.code .s { color: #9BE2B0; }
+.code .c { color: #6F819F; }
+
+@keyframes show { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
+
+/* Section umum */
+section.block { padding-block: 88px; border-top: 1px solid var(--line); }
+
+.block > .wrap > h2 { font-size: clamp(30px, 4vw, 44px); font-weight: 800; margin-bottom: 40px; }
+
+/* Tentang */
+.about-grid { display: grid; grid-template-columns: 280px 1fr; gap: 56px; align-items: start; }
+
+.about-grid img {
     width: 100%;
-    height: 200px;
+    aspect-ratio: 1;
     object-fit: cover;
+    border-radius: 16px;
+    border: 1px solid var(--line);
 }
 
-.card-content {
-    padding: 20px;
+.about-grid p { max-width: 62ch; color: var(--muted); }
+.about-grid p + p { margin-top: 16px; }
+
+.facts { margin-top: 32px; border-top: 1px solid var(--line); }
+
+.facts div {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
 }
+
+.facts dt { color: var(--muted); }
+.facts dd { font-weight: 500; }
+
+/* Keahlian */
+.skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+
+.skill-group { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 26px; }
+.skill-group h3 { font-size: 21px; margin-bottom: 6px; }
+.skill-group p { color: var(--muted); font-size: 15px; margin-bottom: 18px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
+
+.chips li {
+    padding: 4px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+    background: var(--bg);
+}
+
+/* Proyek */
+.project {
+    display: grid;
+    grid-template-columns: 5fr 6fr;
+    gap: 44px;
+    align-items: center;
+    padding-block: 40px;
+    border-top: 1px solid var(--line);
+}
+
+.project:first-of-type { border-top: 0; padding-top: 0; }
+
+.project img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--line);
+}
+
+.project h3 { font-size: 30px; margin-bottom: 12px; }
+.project p { color: var(--muted); max-width: 54ch; margin-bottom: 18px; }
+.project .chips { margin-bottom: 22px; }
+
+.project a.link { font-weight: 700; color: var(--accent); text-underline-offset: 4px; }
+
+/* Kontak */
+.contact { text-align: left; }
+
+.contact .mail {
+    display: inline-block;
+    font: 800 clamp(24px, 4.6vw, 52px)/1.1 var(--head);
+    letter-spacing: -0.02em;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 8px;
+    text-decoration-color: var(--accent);
+    word-break: break-all;
+}
+
+.contact .mail:hover { color: var(--accent); }
+.contact p { color: var(--muted); max-width: 52ch; margin-bottom: 28px; }
+.contact .actions { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 14px; }
 
 /* Footer */
-footer {
-    text-align: center;
-    padding: 20px;
-    background: #0f172a;
-    opacity: 0.7;
+footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--muted); font-size: 15px; }
+
+/* Responsif */
+@media (max-width: 900px) {
+    .hero .wrap, .about-grid, .project { grid-template-columns: 1fr; }
+    .hero { padding-block: 56px 72px; }
+    .code-window { box-shadow: 8px 8px 0 var(--accent); }
+    .about-grid img { max-width: 240px; }
+    .skills { grid-template-columns: 1fr; }
+    .project { gap: 24px; }
+    section.block { padding-block: 64px; }
+}
+
+@media (max-width: 560px) {
+    .nav ul { gap: 16px; font-size: 15px; }
+    .brand { font-size: 17px; }
+    .facts div { grid-template-columns: 1fr; gap: 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .code .ln { animation: none; }
+    * { transition: none !important; }
 }
 </style>
 </head>
 
 <body>
 
-<nav>
-    <h2>ILHAM</h2>
-    <ul>
-        <li><a href="#about">About</a></li>
-        <li><a href="#project">Project</a></li>
-        <li><a href="#contact">Contact</a></li>
-    </ul>
-</nav>
+<header class="nav">
+    <div class="wrap">
+        <a href="#top" class="brand">Ilham Khoironi</a>
+        <nav aria-label="Navigasi utama">
+            <ul>
+                <li><a href="#tentang">Tentang</a></li>
+                <li><a href="#keahlian">Keahlian</a></li>
+                <li><a href="#proyek">Proyek</a></li>
+                <li><a href="#kontak">Kontak</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main id="top">
 
 <!-- HERO -->
-<div class="hero">
-    <div class="hero-text">
-        <h1>Halo, Saya <span>Ilham Khoironi</span></h1>
-        <p>Mahasiswa Sistem Informasi & Web Developer. Fokus pada pengembangan sistem informasi berbasis web menggunakan PHP Native dan MySQL.</p>
-        <a href="#project" class="btn">Lihat Project</a>
-    </div>
-    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c" alt="Hero Image">
-</div>
+<section class="hero">
+    <div class="wrap">
+        <div>
+            <h1>junior programer yang membangun sistem penjualan, inventori, dan website UMKM.</h1>
+            <p>Saya Ilham Khoironi, mahasiswa Sistem Informasi. Saya mengerjakan aplikasi web dengan PHP Native dan MySQL, dari rancangan database sampai laporan yang siap dipakai.</p>
+            <div class="actions">
+                <a href="#proyek" class="btn btn-primary">Lihat proyek</a>
+                <a href="#kontak" class="btn btn-ghost">Hubungi saya</a>
+            </div>
+        </div>
 
-<!-- ABOUT -->
-<section id="about" class="about">
-    <h2>Tentang Saya</h2>
-    <img src="kh.jpg" alt="Profile">
-    <p>Saya memiliki pengalaman dalam pengembangan sistem informasi penjualan, manajemen inventaris, dan website UMKM. 
-    Saat ini sedang fokus pada pengembangan sistem informasi berbasis web untuk kebutuhan skripsi dan project profesional.</p>
+        <div class="code-window" aria-label="Ringkasan profil dalam bentuk kode">
+            <div class="code-bar"><i></i><i></i><i></i><span>profil.php</span></div>
+<pre class="code"><span class="ln" style="--i:0"><span class="k">&lt;?php</span></span><span class="ln" style="--i:1"><span class="k">$ilham</span> = [</span><span class="ln" style="--i:2">  <span class="s">'peran'</span>  =&gt; <span class="s">'Web Developer'</span>,</span><span class="ln" style="--i:3">  <span class="s">'kuliah'</span> =&gt; <span class="s">'Sistem Informasi'</span>,</span><span class="ln" style="--i:4">  <span class="s">'stack'</span>  =&gt; [<span class="s">'PHP'</span>, <span class="s">'MySQL'</span>,</span><span class="ln" style="--i:5">             <span class="s">'HTML'</span>, <span class="s">'CSS'</span>],</span><span class="ln" style="--i:6">  <span class="s">'status'</span> =&gt; <span class="s">'Siap bergabung'</span>,</span><span class="ln" style="--i:7">];</span></pre>
+        </div>
+    </div>
 </section>
 
-<!-- PROJECT -->
-<section id="project">
-    <h2 style="text-align:center; margin-bottom:40px;">Project Saya</h2>
-    <div class="projects">
-        
-       <article class="card">
-    <img
-        src="dp3.png"
-        alt="Tampilan aplikasi Sistem Informasi Penjualan"
-        loading="lazy"
-        width="400"
-        height="250"
-    >
-    <div class="card-content">
-        <h3>Sistem Informasi Penjualan</h3>
-        <p>Aplikasi berbasis web untuk manajemen penjualan dan laporan keuangan.</p>
+<!-- TENTANG -->
+<section id="tentang" class="block">
+    <div class="wrap">
+        <h2>Tentang saya</h2>
+        <div class="about-grid">
+            <img src="kh.jpg" alt="Foto Ilham Khoironi" width="280" height="280" loading="lazy">
+            <div>
+                <p>Saya punya pengalaman membuat sistem informasi penjualan, manajemen inventaris, dan website untuk UMKM. Saya suka mengubah proses kerja yang masih manual menjadi aplikasi yang mudah dipakai.</p>
+                <p>Saat ini saya mengembangkan sistem informasi berbasis web untuk skripsi, sambil menerima proyek profesional.</p>
+                <dl class="facts">
+                    <div><dt>Pendidikan</dt><dd>Sarjana Sistem Informasi</dd></div>
+                    <div><dt>Fokus</dt><dd>Aplikasi web dengan PHP Native dan MySQL</dd></div>
+                    <div><dt>Sedang dikerjakan</dt><dd>Skripsi sistem informasi berbasis web</dd></div>
+                </dl>
+            </div>
+        </div>
     </div>
-</article>
+</section>
 
-        <div class="card">
-            <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d" alt="Project 2">
-            <div class="card-content">
+<!-- KEAHLIAN -->
+<section id="keahlian" class="block">
+    <div class="wrap">
+        <h2>Keahlian</h2>
+        <div class="skills">
+            <div class="skill-group">
+                <h3>Frontend</h3>
+                <p>Tampilan yang rapi dan nyaman di layar ponsel maupun komputer.</p>
+                <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Responsive design</li></ul>
+            </div>
+            <div class="skill-group">
+                <h3>Backend</h3>
+                <p>Logika aplikasi, autentikasi, dan database yang terstruktur.</p>
+                <ul class="chips"><li>PHP Native</li><li>MySQL</li><li>CRUD</li><li>Laporan</li></ul>
+            </div>
+            <div class="skill-group">
+                <h3>Alat kerja</h3>
+                <p>Peralatan yang saya pakai sehari-hari saat mengembangkan aplikasi.</p>
+                <ul class="chips"><li>Git &amp; GitHub</li><li>VS Code</li><li>XAMPP</li></ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROYEK -->
+<section id="proyek" class="block">
+    <div class="wrap">
+        <h2>Proyek</h2>
+
+        <article class="project">
+            <img src="dp3.png" alt="Tampilan aplikasi Sistem Informasi Penjualan" width="640" height="480" loading="lazy">
+            <div>
+                <h3>Sistem Informasi Penjualan</h3>
+                <p>Aplikasi berbasis web untuk mengelola penjualan dan menyusun laporan keuangan.</p>
+                <ul class="chips"><li>PHP Native</li><li>MySQL</li><li>Laporan keuangan</li></ul>
+                <a class="link" href="https://github.com/ilham" target="_blank" rel="noopener">Lihat kode di GitHub</a>
+            </div>
+        </article>
+
+        <article class="project">
+            <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&amp;fit=crop&amp;w=900&amp;q=70" alt="Ilustrasi proyek Website UMKM" width="640" height="480" loading="lazy">
+            <div>
                 <h3>Website UMKM</h3>
-                <p>Website promosi dan pemesanan produk berbasis HTML, CSS, dan PHP.</p>
+                <p>Website promosi dan pemesanan produk untuk usaha kecil, sehingga pelanggan bisa melihat produk dan memesan langsung.</p>
+                <ul class="chips"><li>HTML</li><li>CSS</li><li>PHP</li></ul>
+                <a class="link" href="https://github.com/ilham" target="_blank" rel="noopener">Lihat kode di GitHub</a>
             </div>
-        </div>
+        </article>
 
-        <div class="card">
-            <img src="https://images.unsplash.com/photo-1492724441997-5dc865305da7" alt="Project 3">
-            <div class="card-content">
+        <article class="project">
+            <img src="https://images.unsplash.com/photo-1492724441997-5dc865305da7?auto=format&amp;fit=crop&amp;w=900&amp;q=70" alt="Ilustrasi proyek Sistem Inventory" width="640" height="480" loading="lazy">
+            <div>
                 <h3>Sistem Inventory</h3>
-                <p>Sistem pengelolaan stok barang dan laporan kartu stok otomatis.</p>
+                <p>Sistem pengelolaan stok barang dengan laporan kartu stok yang tersusun otomatis.</p>
+                <ul class="chips"><li>PHP</li><li>MySQL</li><li>Kartu stok</li></ul>
+                <a class="link" href="https://github.com/ilham" target="_blank" rel="noopener">Lihat kode di GitHub</a>
             </div>
-        </div>
-
+        </article>
     </div>
 </section>
 
-<!-- CONTACT -->
-<section id="contact" style="text-align:center;">
-    <h2>Contact</h2>
-    <p>Email: ilhamkhoironi97@gmail.com</p>
-    <p>GitHub: github.com/ilham</p>
+<!-- KONTAK -->
+<section id="kontak" class="block contact">
+    <div class="wrap">
+        <h2>Mari bekerja sama</h2>
+        <p>Saya terbuka untuk posisi web developer. Kirim email dan saya akan membalasnya secepat mungkin.</p>
+        <a class="mail" href="mailto:ilhamkhoironi97@gmail.com">ilhamkhoironi97@gmail.com</a>
+        <div class="actions">
+            <a class="btn btn-primary" href="mailto:ilhamkhoironi97@gmail.com">Kirim email</a>
+            <a class="btn btn-ghost" href="https://github.com/ilham" target="_blank" rel="noopener">Buka GitHub</a>
+        </div>
+    </div>
 </section>
+
+</main>
 
 <footer>
-    © 2026 Ilham Khoironi | Portfolio Website
+    <div class="wrap">© 2026 Ilham Khoironi. Portofolio web developer.</div>
 </footer>
 
 </body>
 </html>
-
