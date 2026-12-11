@@ -11,6 +11,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
 <style>
+/* ==========================================================
+   1. TOKEN
+   ========================================================== */
 :root {
     --bg: #F5F6F8;
     --surface: #FFFFFF;
@@ -18,13 +21,24 @@
     --muted: #55627A;
     --line: #D9DDE5;
     --accent: #2447F5;
+    --accent-dark: #1633C4;
     --accent-ink: #FFFFFF;
     --code-bg: #0F1B2D;
+
     --head: 'Bricolage Grotesque', 'Segoe UI', sans-serif;
     --body: 'DM Sans', 'Segoe UI', sans-serif;
     --mono: 'JetBrains Mono', Consolas, monospace;
+
+    --radius-s: 8px;
+    --radius-m: 12px;
+    --radius-l: 16px;
+
+    --section-y: clamp(56px, 8vw, 96px);
 }
 
+/* ==========================================================
+   2. DASAR
+   ========================================================== */
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
 html { scroll-behavior: smooth; scroll-padding-top: 80px; }
@@ -35,7 +49,10 @@ body {
     line-height: 1.65;
     background: var(--bg);
     color: var(--ink);
+    -webkit-font-smoothing: antialiased;
 }
+
+img { display: block; max-width: 100%; }
 
 a { color: inherit; }
 
@@ -45,11 +62,56 @@ a { color: inherit; }
     border-radius: 4px;
 }
 
-h1, h2, h3 { font-family: var(--head); line-height: 1.1; letter-spacing: -0.02em; }
+h1, h2, h3 {
+    font-family: var(--head);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+
+p { text-wrap: pretty; }
 
 .wrap { width: min(1120px, 100% - 48px); margin-inline: auto; }
 
-/* Navbar */
+/* ==========================================================
+   3. KOMPONEN
+   ========================================================== */
+
+/* Tombol */
+.btn {
+    display: inline-block;
+    padding: 13px 26px;
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-s);
+    font-weight: 700;
+    text-decoration: none;
+    transition: background .2s, color .2s, border-color .2s;
+}
+
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn-primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+.btn-ghost { background: transparent; color: var(--ink); }
+.btn-ghost:hover { background: var(--ink); color: var(--bg); }
+
+/* Tag teknologi */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
+
+.chips li {
+    padding: 4px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--bg);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Tautan teks */
+.link { font-weight: 700; color: var(--accent); text-underline-offset: 4px; }
+.link:hover { color: var(--accent-dark); }
+
+/* ==========================================================
+   4. NAVBAR
+   ========================================================== */
 .nav {
     position: sticky;
     top: 0;
@@ -71,32 +133,18 @@ h1, h2, h3 { font-family: var(--head); line-height: 1.1; letter-spacing: -0.02em
 .nav ul { display: flex; gap: 28px; list-style: none; }
 
 .nav ul a {
-    text-decoration: none;
-    font-weight: 500;
     color: var(--muted);
+    font-weight: 500;
+    text-decoration: none;
     transition: color .2s;
 }
 
 .nav ul a:hover { color: var(--accent); }
 
-/* Buttons */
-.btn {
-    display: inline-block;
-    padding: 13px 26px;
-    border-radius: 8px;
-    font-weight: 700;
-    text-decoration: none;
-    border: 2px solid var(--ink);
-    transition: background .2s, color .2s, border-color .2s;
-}
-
-.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-.btn-primary:hover { background: #1633C4; border-color: #1633C4; }
-.btn-ghost { background: transparent; color: var(--ink); }
-.btn-ghost:hover { background: var(--ink); color: var(--bg); }
-
-/* Hero */
-.hero { padding-block: 88px 96px; }
+/* ==========================================================
+   5. HERO
+   ========================================================== */
+.hero { padding-block: var(--section-y); }
 
 .hero .wrap {
     display: grid;
@@ -109,12 +157,12 @@ h1, h2, h3 { font-family: var(--head); line-height: 1.1; letter-spacing: -0.02em
 
 .hero p { margin: 24px 0 32px; max-width: 52ch; color: var(--muted); font-size: 19px; }
 
-.hero .actions { display: flex; flex-wrap: wrap; gap: 14px; }
+.actions { display: flex; flex-wrap: wrap; gap: 14px; }
 
-/* Code window: elemen utama yang menjadi ciri halaman */
+/* Jendela kode: elemen utama yang menjadi ciri halaman */
 .code-window {
     background: var(--code-bg);
-    border-radius: 14px;
+    border-radius: var(--radius-l);
     overflow: hidden;
     box-shadow: 14px 14px 0 var(--accent);
 }
@@ -133,33 +181,44 @@ h1, h2, h3 { font-family: var(--head); line-height: 1.1; letter-spacing: -0.02em
 
 .code {
     padding: 22px 22px 26px;
-    font: 400 14.5px/1.85 var(--mono);
-    color: #D6E0F2;
     overflow-x: auto;
+    color: #D6E0F2;
+    font: 400 14.5px/1.85 var(--mono);
     white-space: pre;
 }
 
 .code .ln { display: block; animation: show .4s both; animation-delay: calc(var(--i) * 140ms + 300ms); }
 .code .k { color: #7AA2FF; }
 .code .s { color: #9BE2B0; }
-.code .c { color: #6F819F; }
 
-@keyframes show { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
+@keyframes show {
+    from { opacity: 0; transform: translateX(-6px); }
+    to   { opacity: 1; transform: none; }
+}
 
-/* Section umum */
-section.block { padding-block: 88px; border-top: 1px solid var(--line); }
+/* ==========================================================
+   6. SECTION UMUM
+   ========================================================== */
+section.block { padding-block: var(--section-y); border-top: 1px solid var(--line); }
 
-.block > .wrap > h2 { font-size: clamp(30px, 4vw, 44px); font-weight: 800; margin-bottom: 40px; }
+.block > .wrap > h2 {
+    margin-bottom: 40px;
+    font-size: clamp(30px, 4vw, 44px);
+    font-weight: 800;
+}
 
-/* Tentang */
+/* ==========================================================
+   7. TENTANG
+   ========================================================== */
 .about-grid { display: grid; grid-template-columns: 280px 1fr; gap: 56px; align-items: start; }
 
 .about-grid img {
     width: 100%;
     aspect-ratio: 1;
     object-fit: cover;
-    border-radius: 16px;
+    object-position: center top;
     border: 1px solid var(--line);
+    border-radius: var(--radius-l);
 }
 
 .about-grid p { max-width: 62ch; color: var(--muted); }
@@ -178,85 +237,126 @@ section.block { padding-block: 88px; border-top: 1px solid var(--line); }
 .facts dt { color: var(--muted); }
 .facts dd { font-weight: 500; }
 
-/* Keahlian */
+/* ==========================================================
+   8. KEAHLIAN
+   ========================================================== */
 .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 
-.skill-group { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 26px; }
-.skill-group h3 { font-size: 21px; margin-bottom: 6px; }
-.skill-group p { color: var(--muted); font-size: 15px; margin-bottom: 18px; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
-
-.chips li {
-    padding: 4px 12px;
+.skill-group {
+    padding: 26px;
+    background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 999px;
-    font-size: 14px;
-    font-weight: 500;
-    background: var(--bg);
+    border-radius: var(--radius-m);
 }
 
-/* Proyek */
+.skill-group h3 { margin-bottom: 6px; font-size: 21px; }
+.skill-group p { margin-bottom: 18px; color: var(--muted); font-size: 15px; }
+
+/* ==========================================================
+   9. PROYEK
+   ========================================================== */
 .project {
     display: grid;
-    grid-template-columns: 5fr 6fr;
-    gap: 44px;
+    grid-template-columns: 6fr 5fr;
+    gap: 48px;
     align-items: center;
-    padding-block: 40px;
+    padding-block: 44px;
     border-top: 1px solid var(--line);
 }
 
-.project:first-of-type { border-top: 0; padding-top: 0; }
+.project:first-of-type { padding-top: 0; border-top: 0; }
+.project:last-of-type { padding-bottom: 0; }
 
-.project img {
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    border-radius: 12px;
+/* Baris genap: gambar pindah ke kanan agar tidak monoton */
+.project:nth-of-type(even) { grid-template-columns: 5fr 6fr; }
+.project:nth-of-type(even) .shot { order: 2; }
+
+/* Bingkai browser untuk screenshot */
+.shot {
+    overflow: hidden;
+    background: var(--surface);
     border: 1px solid var(--line);
+    border-radius: var(--radius-m);
+    box-shadow: 0 24px 48px -28px rgba(15, 27, 45, 0.45);
+}
+
+.shot-bar {
+    display: flex;
+    gap: 6px;
+    padding: 10px 14px;
+    background: #EEF0F4;
+    border-bottom: 1px solid var(--line);
+}
+
+.shot-bar i { width: 9px; height: 9px; border-radius: 50%; background: #C5CBD6; }
+
+.shot img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;          /* ganti ke "contain" jika ingin seluruh gambar terlihat tanpa terpotong */
+    object-position: top center;
     background: var(--line);
 }
 
-.project h3 { font-size: 30px; margin-bottom: 12px; }
-.project p { color: var(--muted); max-width: 54ch; margin-bottom: 18px; }
+.project h3 { margin-bottom: 12px; font-size: clamp(24px, 3vw, 30px); }
+.project p { max-width: 50ch; margin-bottom: 18px; color: var(--muted); }
 .project .chips { margin-bottom: 22px; }
 
-.project a.link { font-weight: 700; color: var(--accent); text-underline-offset: 4px; }
-
-/* Kontak */
-.contact { text-align: left; }
+/* ==========================================================
+   10. KONTAK
+   ========================================================== */
+.contact p { max-width: 52ch; margin-bottom: 28px; color: var(--muted); }
 
 .contact .mail {
     display: inline-block;
     font: 800 clamp(24px, 4.6vw, 52px)/1.1 var(--head);
     letter-spacing: -0.02em;
     text-decoration-thickness: 3px;
-    text-underline-offset: 8px;
     text-decoration-color: var(--accent);
+    text-underline-offset: 8px;
     word-break: break-all;
+    transition: color .2s;
 }
 
 .contact .mail:hover { color: var(--accent); }
-.contact p { color: var(--muted); max-width: 52ch; margin-bottom: 28px; }
-.contact .actions { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 14px; }
+.contact .actions { margin-top: 36px; }
 
-/* Footer */
-footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--muted); font-size: 15px; }
+/* ==========================================================
+   11. FOOTER
+   ========================================================== */
+footer {
+    padding-block: 28px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 15px;
+}
 
-/* Responsif */
+/* ==========================================================
+   12. RESPONSIF
+   ========================================================== */
 @media (max-width: 900px) {
-    .hero .wrap, .about-grid, .project { grid-template-columns: 1fr; }
-    .hero { padding-block: 56px 72px; }
+    .hero .wrap,
+    .about-grid,
+    .project,
+    .project:nth-of-type(even) { grid-template-columns: 1fr; }
+
+    .project:nth-of-type(even) .shot { order: 0; }
+
+    .hero .wrap { gap: 44px; }
     .code-window { box-shadow: 8px 8px 0 var(--accent); }
+    .about-grid { gap: 32px; }
     .about-grid img { max-width: 240px; }
     .skills { grid-template-columns: 1fr; }
-    .project { gap: 24px; }
-    section.block { padding-block: 64px; }
+    .project { gap: 24px; padding-block: 36px; }
 }
 
 @media (max-width: 560px) {
-    .nav ul { gap: 16px; font-size: 15px; }
+    body { font-size: 16px; }
     .brand { font-size: 17px; }
+    .nav ul { gap: 16px; font-size: 15px; }
+    .hero p { font-size: 17px; }
     .facts div { grid-template-columns: 1fr; gap: 2px; }
+    .btn { padding: 12px 22px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -353,7 +453,10 @@ footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--mu
         <h2>Proyek</h2>
 
         <article class="project">
-            <img src="dp3.png" alt="Tampilan aplikasi Sistem Informasi Penjualan" width="640" height="480" loading="lazy">
+            <figure class="shot">
+                <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+                <img src="dp3.png" alt="Tampilan aplikasi Sistem Informasi Penjualan" width="1280" height="800" loading="lazy">
+            </figure>
             <div>
                 <h3>Sistem Informasi Penjualan</h3>
                 <p>Aplikasi berbasis web untuk mengelola penjualan dan menyusun laporan keuangan.</p>
@@ -363,17 +466,23 @@ footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--mu
         </article>
 
         <article class="project">
-            <img src="wb.png" alt="Ilustrasi proyek Website UMKM" width="640" height="480" loading="lazy">
+            <figure class="shot">
+                <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+                <img src="wb.png" alt="Tampilan Website UMKM" width="1280" height="800" loading="lazy">
+            </figure>
             <div>
                 <h3>Website UMKM</h3>
                 <p>Website promosi dan pemesanan produk untuk usaha kecil, sehingga pelanggan bisa melihat produk dan memesan langsung.</p>
                 <ul class="chips"><li>HTML</li><li>CSS</li><li>PHP</li></ul>
-                <!-- Aktifkan jika repo proyek sudah ada, ganti NAMA-REPO: <a class="link" href="https://github.com/thekoops/NAMA-REPO" target="_blank" rel="noopener">Lihat kode di GitHub</a> -->
+                <a class="link" href="https://github.com/thekoops/website-genteng-soka" target="_blank" rel="noopener">Lihat kode di GitHub</a>
             </div>
         </article>
 
         <article class="project">
-            <img src="sv1.png" alt="Ilustrasi proyek Sistem Inventory" width="640" height="480" loading="lazy">
+            <figure class="shot">
+                <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+                <img src="sv1.png" alt="Tampilan Sistem Inventory" width="1280" height="800" loading="lazy">
+            </figure>
             <div>
                 <h3>Sistem Inventory</h3>
                 <p>Sistem pengelolaan stok barang dengan laporan kartu stok yang tersusun otomatis.</p>
@@ -392,7 +501,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--mu
         <a class="mail" href="mailto:ilhamkhoironi97@gmail.com">ilhamkhoironi97@gmail.com</a>
         <div class="actions">
             <a class="btn btn-primary" href="mailto:ilhamkhoironi97@gmail.com">Kirim email</a>
-         <a class="link" href="https://github.com/thekoops/website-genteng-soka" target="_blank" rel="noopener">Lihat kode di GitHub</a>
+            <a class="btn btn-ghost" href="https://github.com/thekoops" target="_blank" rel="noopener">Buka GitHub</a>
         </div>
     </div>
 </section>
